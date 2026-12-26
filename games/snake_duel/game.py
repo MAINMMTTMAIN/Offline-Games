@@ -112,25 +112,22 @@ class SnakeDuel(BaseGame):
                     if event.key == pygame.K_SPACE:
                         self.state = "PAUSED"
                         
-                    # P1 controls (Arrows)
-                    if event.key == pygame.K_UP and self.dir1 != (0, 1):
-                        self.next_dir1 = (0, -1)
-                    elif event.key == pygame.K_DOWN and self.dir1 != (0, -1):
-                        self.next_dir1 = (0, 1)
-                    elif event.key == pygame.K_LEFT and self.dir1 != (1, 0):
-                        self.next_dir1 = (-1, 0)
-                    elif event.key == pygame.K_RIGHT and self.dir1 != (-1, 0):
-                        self.next_dir1 = (1, 0)
-                        
-                    # P2 controls (WASD)
-                    if event.key == pygame.K_w and self.dir2 != (0, 1):
-                        self.next_dir2 = (0, -1)
-                    elif event.key == pygame.K_s and self.dir2 != (0, -1):
-                        self.next_dir2 = (0, 1)
-                    elif event.key == pygame.K_a and self.dir2 != (1, 0):
-                        self.next_dir2 = (-1, 0)
-                    elif event.key == pygame.K_d and self.dir2 != (-1, 0):
-                        self.next_dir2 = (1, 0)
+                    if event.key in self.ARROWS:
+                        self.turn(1, self.ARROWS[event.key])
+                    elif event.key in self.WASD:
+                        self.turn(2, self.WASD[event.key])
+
+    ARROWS = {pygame.K_UP: (0, -1), pygame.K_DOWN: (0, 1),
+              pygame.K_LEFT: (-1, 0), pygame.K_RIGHT: (1, 0)}
+    WASD = {pygame.K_w: (0, -1), pygame.K_s: (0, 1),
+            pygame.K_a: (-1, 0), pygame.K_d: (1, 0)}
+
+    def turn(self, player, direction):
+        reverse = (-direction[0], -direction[1])
+        if player == 1 and self.dir1 != reverse:
+            self.next_dir1 = direction
+        elif player == 2 and self.dir2 != reverse:
+            self.next_dir2 = direction
 
     def get_snake_bot_move(self):
         diff = getattr(self.session, 'bot_difficulty', 'medium')
@@ -326,7 +323,7 @@ class SnakeDuel(BaseGame):
             self.block_size
         )
 
-    def draw(self):
+    def draw(self, controls=None):
         self.screen.fill(self.color_bg)
         
         # Draw Walls (border)
@@ -443,10 +440,11 @@ class SnakeDuel(BaseGame):
             self.screen.blit(overlay, (0, 0))
             
             title_surf = self.font_large.render("SNAKE DUEL", True, (0, 240, 255))
-            inst_surf = self.font_small.render("Press SPACE to Start", True, self.color_text)
+            prompt, p1_keys, p2_keys = controls or ("Press SPACE to Start", "Use Arrow keys", "Use WASD")
+            inst_surf = self.font_small.render(prompt, True, self.color_text)
             
-            p1_inst = self.font_small.render(f"{reshape_persian(self.session.player1_name)}: Use Arrow keys", True, self.color_p1)
-            p2_inst = self.font_small.render(f"{reshape_persian(self.session.player2_name)}: Use WASD", True, self.color_p2)
+            p1_inst = self.font_small.render(f"{reshape_persian(self.session.player1_name)}: {p1_keys}", True, self.color_p1)
+            p2_inst = self.font_small.render(f"{reshape_persian(self.session.player2_name)}: {p2_keys}", True, self.color_p2)
             
             self.screen.blit(title_surf, (self.width//2 - title_surf.get_width()//2, self.height//2 - 100))
             self.screen.blit(inst_surf, (self.width//2 - inst_surf.get_width()//2, self.height//2 + 20))

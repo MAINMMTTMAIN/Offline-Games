@@ -1,0 +1,48 @@
+:root { color-scheme: dark; --accent: #00f0ff; font: 17px system-ui, sans-serif }
+body { background: #0f0f1a; color: #f0f0ff; margin: 0; user-select: none; -webkit-user-select: none }
+main { max-width: 960px; margin: auto; padding: 3vmin 4vw }
+header, #seats { display: flex; justify-content: space-between; gap: 8px; align-items: center }
+header { border-bottom: 1px solid #373750; padding-bottom: 2vmin; font-size: .9rem }
+b { color: var(--accent) }
+h1 { margin: 4vmin 0 0; font-size: clamp(28px, 7vmin, 44px) }
+p { margin: 1.5vmin 0 4vmin; color: #bcc4da }
+#seats > div { padding: 12px; background: #191928; border-radius: 12px; flex: 1; font-weight: bold }
+nav, #pad { display: grid; gap: 3vmin; margin-top: 4vmin; grid-template-columns: 1fr 1fr }
+button { font: inherit; font-weight: 600; background: #22223a; border: 1px solid #545474;
+  border-radius: 14px; color: inherit; min-height: 60px; padding: 10px; touch-action: manipulation }
+#leave { font-size: .85rem; background: none; min-height: 44px }
+nav button:first-child { grid-column: 1 / -1; background: var(--accent); color: #0f0f1a }
+button:active, #pad .pressed { background: var(--accent); color: #0f0f1a }
+#pad button { color: var(--accent); font-size: clamp(42px, 11vmin, 76px); touch-action: none;
+  border: 2px solid var(--accent); height: 18dvh; -webkit-touch-callout: none }
+#pad.vertical button { height: 36dvh }
+#pad[hidden], main.playing #seats, main.playing p { display: none }
+main.playing section { display: flex; align-items: center; justify-content: space-between }
+main.playing h1 { margin: 2vmin 0 }
+main.playing nav { margin: 0 }
+main.playing nav button { min-height: 44px; color: #fff; background: #272740 }
+@media (orientation: landscape) {
+  main.playing { display: grid; grid-template-columns: 1fr 1fr; align-items: center }
+  header, #pad { grid-column: 1 / -1 }
+  main.playing nav { justify-self: end }
+  #pad { margin-top: 1vmin; gap: 2vmin 12vw }
+  #pad button { height: 25dvh; min-height: 52px; padding: 0 }
+  #pad.vertical button { height: 52dvh }
+  main:not(.playing) nav { margin-top: 2vmin; gap: 2vmin; grid-template-columns: repeat(3, 1fr) }
+  main:not(.playing) nav button:only-child { grid-column: 1 / -1 }
+  nav button:first-child { grid-column: auto }
+  h1, p { margin: 1vmin 0 }
+}
+
+@media (min-width: 940px) and (min-height: 600px) {
+  main:not(.playing) { max-width: 760px; padding-top: 8vh }
+  main:not(.playing) section { margin: 8vh 0 5vh }
+  main:not(.playing) nav { grid-template-columns: 1fr 1fr }
+  main:not(.playing) nav button:first-child { grid-column: 1 / -1 }
+  #seats { margin-top: 4vh }
+  #seats > div { padding: 18px }
+}
+@media (max-width: 440px) {
+  header { font-size: .8rem }
+  #seats { font-size: .91rem }
+}
