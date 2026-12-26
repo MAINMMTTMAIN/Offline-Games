@@ -210,6 +210,58 @@ To run the game from the source code:
    py main.py
    ```
    
+### Optional phone controls for Snake Duel and Pong
+
+`python main.py` and the pip requirements stay offline. A separate source launcher
+lets you play either game against its bot, use one phone and a keyboard in either
+order, or pair two phones. Keyboard play also works if you skip pairing.
+
+For phone play, prepare a separate, trusted checkout with Git, Node 22+ and npm.
+From the arcade directory after installing the Python requirements, run:
+
+```sh
+git clone --depth 1 --branch v0.40.5 https://github.com/controller-plus/sdk.git ../sdk
+test "$(git -C ../sdk rev-parse HEAD)" = 35e3a4132e9a8eced61333e1b179463ba9e55c09 &&
+  npm --prefix ../sdk ci --omit=dev --ignore-scripts --no-audit --no-fund
+python phone_arcade.py --sdk ../sdk --bind 192.168.1.20
+```
+
+Replace the example address with **this computer's private Wi-Fi IPv4 address**.
+Omit `--bind` for a same-computer loopback test. Use trusted Wi-Fi only. Anyone
+with the QR on that network can join an open slot. HTTP and WebSocket traffic
+is unencrypted. Do not forward ports or share the invitation.
+
+* Choose **Snake Duel** or **Pong** with G. M switches between bot and two players,
+  D changes difficulty. Use N before connecting for the original name setup.
+  Press 1 or 2 to reserve a keyboard seat or reopen it. The bot keeps P2 in solo.
+* Press C to start the local Controller+ host. On the same Wi-Fi, scan the QR
+  on the computer with your phone camera, open it in your browser and tap
+  **Join P1** or **Join P2**. The room label is for identification only.
+  No signup or app install. Use the phone menu to choose a game, play and start.
+* Tap directions in Snake Duel (keyboard P1 arrows, P2 WASD). Hold up or down
+  in Pong (P1 W/S, P2 arrows). Pause on the phone or press F1 for pairing
+  during play. Resume, return to the menu or choose Rematch after a round.
+* A drop pauses play and keeps the seat for up to five minutes. Keep the tab
+  open for automatic recovery. Disconnect on the phone to free its slot.
+  C in the launcher or pause panel cancels pairing or closes **all** connections.
+  If hosting fails, check the address, dependencies and clean SDK revision,
+  then retry with C or continue on the keyboard. Esc returns to the menu.
+
+Only C starts Node. It loads the pinned SDK's `adapters/node-host.mjs`
+(`ControllerHost`, `serveControllerAssets`, ws and QR support). The phone loads
+the local controls and SDK `src/client.mjs` Session modules over HTTP and talks
+only to that host's WebSocket. No hosted relay, Internet lookup or telemetry
+is needed during play. The SDK handles pairing, connection status and temporary
+seat tickets. The browser keeps the invitation and rotating resume ticket in
+tab session storage for reloads. Python receives the QR, room label, temporary
+device IDs and button or menu actions over child pipes. Phones receive game,
+phase and seat controls. Names, scores and game objects stay on the computer.
+
+The SDK is separate and source-available under the
+[Controller+ SDK Integration License v0.1](https://github.com/controller-plus/sdk/blob/35e3a4132e9a8eced61333e1b179463ba9e55c09/LICENSE.md).
+Keep its license and copyright notices with any SDK copies. Run
+`python -m unittest -v test_phone_arcade` for offline input and seat tests.
+
 ## 🗺️ Roadmap (Upcoming Features)
 I am actively working on adding more games and features. Contributions are highly welcome!
 

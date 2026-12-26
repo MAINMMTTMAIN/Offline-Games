@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Arcade</title>
+  <link rel="stylesheet" href="/pad.css">
+  <script type="module" src="/pad.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <b id="identity">Offline Arcade</b>
+      <span id="phase" role="status">Connecting...</span>
+      <button id="leave">Disconnect</button>
+    </header>
+    <section>
+      <h1 id="game">Phone controls</h1>
+      <p id="hint">Keep the game open on your computer.</p>
+      <div id="seats"></div>
+    </section>
+    <nav id="menu" aria-label="Game controls"></nav>
+    <div id="pad" hidden>
+      <button aria-label="Up">↑</button>
+      <button aria-label="Down">↓</button>
+      <button aria-label="Left">←</button>
+      <button aria-label="Right">→</button>
+    </div>
+  </main>
+</body>
+</html>

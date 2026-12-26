@@ -368,7 +368,7 @@ class Pong(BaseGame):
                         break
 
     # ── Update ───────────────────────────────────────────────────────────────
-    def update(self):
+    def update(self, phone_moves=(0, 0)):
         if self.state == "GUIDE":
             return
 
@@ -390,18 +390,18 @@ class Pong(BaseGame):
         self.keys = pygame.key.get_pressed()
 
         # Player 1 Move
-        if self.keys[pygame.K_w] and self.p1.rect.top > 0:
+        if (self.keys[pygame.K_w] or phone_moves[0] == -1) and self.p1.rect.top > 0:
             self.p1.rect.y -= self.p1.speed
-        if self.keys[pygame.K_s] and self.p1.rect.bottom < self.height:
+        if (self.keys[pygame.K_s] or phone_moves[0] == 1) and self.p1.rect.bottom < self.height:
             self.p1.rect.y += self.p1.speed
 
         # Player 2 Move
         if getattr(self.session, 'is_single_player', False):
             self.bot_move()
         else:
-            if self.keys[pygame.K_UP] and self.p2.rect.top > 0:
+            if (self.keys[pygame.K_UP] or phone_moves[1] == -1) and self.p2.rect.top > 0:
                 self.p2.rect.y -= self.p2.speed
-            if self.keys[pygame.K_DOWN] and self.p2.rect.bottom < self.height:
+            if (self.keys[pygame.K_DOWN] or phone_moves[1] == 1) and self.p2.rect.bottom < self.height:
                 self.p2.rect.y += self.p2.speed
 
         # Clamping
